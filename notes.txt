@@ -1,0 +1,17 @@
+Layout.tsx
+- nav bar
+- footer
+
+Homepage
+- photo uploader component 
+
+Uploaded Photo preview page (checking which one to compute w) (Ekabhat)
+- photo viewing list component
+- process button
+
+Result / Download (Yi)
+- progress bar
+- final image (with image count of how many were stacked)
+
+
+
