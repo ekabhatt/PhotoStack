@@ -133,7 +133,7 @@ export default function Home() {
                         <input
                             id="folder-choice"
                             type="file"
-                            webkitdirectory
+                            webkitdirectory=""
                             disabled={readingFolder || showResult}
                             onChange={handleFolderChoice}
                         />
