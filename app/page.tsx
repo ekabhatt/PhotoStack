@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
 import { readChosenFolder, readDroppedFolder, releaseFolderPreviews } from "./folder-photos";
 import type { FolderPhoto, PhotoFolder } from "./folder-photos";
+import PhotoUploader from "@/components/PhotoUploader";
 
 function PhotoThumbnail({ photo }: { photo: FolderPhoto }) {
     const [failed, setFailed] = useState(false);
@@ -120,6 +121,8 @@ export default function Home() {
             ) : (
                 <section>
                     <h2>Choose a folder</h2>
+
+                    <PhotoUploader />
 
                     {/* Browser drag event: cancel dragover so the box can accept a drop. */}
                     <div
