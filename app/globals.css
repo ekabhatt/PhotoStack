@@ -58,21 +58,3 @@ img {
 .folder-photos img {
   margin: 0 0 6px;
 }
-
-.folder-drop {
-  padding: 24px;
-  text-align: center;
-  border: 2px dashed #f3b34b;
-  margin-bottom: 24px;
-}
-
-.folder-drop input {
-  display: block;
-  max-width: 100%;
-  margin: 12px auto 0;
-}
-
-.photo-placeholder {
-  padding: 16px;
-  border: 1px solid #565b65;
-}
