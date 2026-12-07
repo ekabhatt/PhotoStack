@@ -1,9 +1,9 @@
 "use client";
 
 import { useContext } from "react";
-import Link from "next/link";
 import PhotoList from "@/components/PhotoList";
 import ProcessButton from "@/components/ProcessButton";
+import ReturnHomeButton from "@/components/ReturnHomeButton";
 import { PhotoContext } from "@/components/PhotoProvider";
 
 export default function Preview() {
@@ -21,7 +21,7 @@ export default function Preview() {
         return (
             <main>
                 <h1>No folder chosen yet</h1>
-                <Link href="/">Choose a folder</Link>
+                <ReturnHomeButton />
             </main>
         );
     }
