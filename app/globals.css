@@ -26,13 +26,6 @@ main {
   margin: 5vh auto;
 }
 
-.card {
-  background-color: #111316;
-  border: 1px solid #30343a;
-  padding: 3vh 4%;
-  margin-bottom: 3vh;
-}
-
 p {
   color: #a0a4ad;
   margin: 1vh 0;
@@ -42,116 +35,8 @@ ol {
   margin-top: 2vh;
 }
 
-.button {
-  display: inline-block;
-  background-color: #111316;
-  color: #eef0f3;
-  border: 1px solid #565b65;
-  padding: calc(6px + 0.5vh) calc(10px + 0.6vw);
-  margin: 0 2% 1vh 0;
-  font-family: Arial, sans-serif;
-  font-size: calc(14px + 0.2vw);
-  text-decoration: none;
-}
-
-.button:hover {
-  background-color: #1c1f24;
-  border-color: #f3b34b;
-}
-
-.primary {
-  background-color: #f3b34b;
-  border-color: #f3b34b;
-  color: #1b1200;
-}
-
-.primary:hover {
-  background-color: #ffc768;
-  border-color: #ffc768;
-}
-
-.disabled {
-  color: #6b7079;
-  border-color: #30343a;
-}
-
-.disabled:hover {
-  background-color: #111316;
-  border-color: #30343a;
-}
-
 img {
   display: block;
   max-width: 100%;
   margin: 2vh 0;
-}
-
-.final-photo {
-  margin: 2vh 0;
-}
-
-.final-image {
-  width: 100%;
-}
-
-.folder-photos {
-  padding: 0;
-}
-
-.folder-photos li {
-  display: inline-block;
-  width: 30%;
-  margin: 0 3% 3% 0;
-}
-
-.folder-photos img {
-  margin: 0 0 1vh;
-}
-
-.progress-track {
-  height: 1.5vh;
-  background-color: #30343a;
-}
-
-.progress-fill {
-  height: 100%;
-  background-color: #f3b34b;
-}
-
-nav {
-  background-color: #111316;
-  border-bottom: 1px solid #30343a;
-  padding: 2vh 5%;
-}
-
-nav ul {
-  padding-left: 0;
-  list-style: none;
-}
-
-nav li {
-  display: inline-block;
-  margin-right: 3%;
-}
-
-nav a {
-  color: #a0a4ad;
-  text-decoration: none;
-}
-
-.active {
-  color: #f3b34b;
-}
-
-footer {
-  border-top: 1px solid #30343a;
-  padding: 3vh 5%;
-  text-align: center;
-}
-
-@media screen and (max-width: 768px) {
-  .folder-photos li {
-    width: 45%;
-    margin: 0 5% 5% 0;
-  }
 }

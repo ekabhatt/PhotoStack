@@ -1,10 +1,17 @@
 "use client";
 
+import styled from "styled-components";
 import { useContext } from "react";
 import type { ChangeEvent } from "react";
 import { readChosenFolder } from "@/app/folder-photos";
 import { PhotoContext } from "@/components/PhotoProvider";
 import NextStepButton from "@/components/NextStepButton";
+
+const Uploader = styled.div`
+    p {
+        margin-top: 2vh;
+    }
+`;
 
 export default function PhotoUploader() {
     const { folder, chooseFolder } = useContext(PhotoContext);
@@ -16,7 +23,7 @@ export default function PhotoUploader() {
     }
 
     return (
-        <div>
+        <Uploader>
             <label htmlFor="folder-choice">Pick a folder of photos </label>
             <input id="folder-choice" type="file" webkitdirectory="" onChange={handleFolderChoice} />
             {folder && folder.photos.length === 0 ? (
@@ -30,6 +37,6 @@ export default function PhotoUploader() {
                     />
                 </p>
             ) : null}
-        </div>
+        </Uploader>
     );
 }
