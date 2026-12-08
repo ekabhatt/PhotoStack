@@ -4,7 +4,7 @@ export default function Home() {
     return (
         <main>
             <h1>PhotoStacker</h1>
-            <section>
+            <div className="card">
                 <h2>What is PhotoStacker?</h2>
                 <p>
                     PhotoStacker combines a burst of photos of the same scene into one cleaner photo.
@@ -16,11 +16,11 @@ export default function Home() {
                     <li>Pick the photos you want to stack.</li>
                     <li>Wait a few seconds, then compare the result with a single frame and download it.</li>
                 </ol>
-            </section>
-            <section>
+            </div>
+            <div className="card">
                 <h2>Choose a folder</h2>
                 <PhotoUploader />
-            </section>
+            </div>
         </main>
     );
 }

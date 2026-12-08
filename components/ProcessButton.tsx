@@ -1,15 +1,19 @@
-import Link from "next/link";
+import NextStepButton from "@/components/NextStepButton";
 
-const MIN_PHOTOS = 2;
+export const MIN_PHOTOS = 2;
 
-export default function ProcessButton({ count }: { count: number }) {
+interface ProcessButtonProps {
+    count: number;
+}
+
+export default function ProcessButton({ count }: ProcessButtonProps) {
     if (count < MIN_PHOTOS) {
         return (
-            <button type="button" disabled>
+            <button className="button disabled" disabled>
                 Tick at least {MIN_PHOTOS} photos
             </button>
         );
     }
 
-    return <Link href="/result">Continue with {count} photos</Link>;
+    return <NextStepButton href="/result" text={"Continue with " + count + " photos"} />;
 }

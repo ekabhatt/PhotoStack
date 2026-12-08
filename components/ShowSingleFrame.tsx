@@ -6,7 +6,7 @@ interface ShowSingleFrameProps {
 export default function ShowSingleFrame({ onHold, onRelease }: ShowSingleFrameProps) {
     return (
         <button
-            type="button"
+            className="button"
             onPointerDown={onHold}
             onPointerUp={onRelease}
         >
