@@ -32,3 +32,4 @@ export function readChosenFolder(files: FileList): PhotoFolder {
 
     return { name: folderName, photos: photos };
 }
+

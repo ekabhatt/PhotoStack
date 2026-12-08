@@ -1,3 +1,13 @@
+import styled from "styled-components";
+
+const FinalPhoto = styled.div`
+    margin: 2vh 0;
+
+    img {
+        width: 100%;
+    }
+`;
+
 interface FinalImageProps {
     src: string;
     count: number;
@@ -6,11 +16,14 @@ interface FinalImageProps {
 
 export default function FinalImage({ src, count, showOriginal }: FinalImageProps) {
     return (
-        <figure>
-            <img src={src} alt="" className="final-image" />
-            <figcaption>
+        <FinalPhoto>
+            <img
+                src={src}
+                alt={showOriginal ? "A single original frame" : "The stacked photo"}
+            />
+            <p>
                 {showOriginal ? "One original frame" : "Stacked from " + count + " photos"}
-            </figcaption>
-        </figure>
+            </p>
+        </FinalPhoto>
     );
 }

@@ -3,10 +3,12 @@
 import { useContext, useEffect, useState } from "react";
 import { PhotoContext } from "@/components/PhotoProvider";
 import ReturnHomeButton from "@/components/ReturnHomeButton";
+import NextStepButton from "@/components/NextStepButton";
 import ProgressBar from "@/components/ProgressBar";
 import FinalImage from "@/components/FinalImage";
 import ShowSingleFrame from "@/components/ShowSingleFrame";
 import DownloadButton from "@/components/DownloadButton";
+import { MIN_PHOTOS } from "@/components/ProcessButton";
 
 const TOTAL_SECONDS = 5;
 
@@ -15,7 +17,9 @@ export default function Result() {
     const [seconds, setSeconds] = useState(0);
     const [imageUrl, setImageUrl] = useState("");
     const [showOriginal, setShowOriginal] = useState(false);
+    const [error, setError] = useState("");
 
+    // Count up one second at a time until TOTAL_SECONDS, to fill the progress bar.
     useEffect(() => {
         const timer = setTimeout(() => {
             if (seconds < TOTAL_SECONDS) {
@@ -26,24 +30,34 @@ export default function Result() {
         return () => clearTimeout(timer);
     }, [seconds]);
 
+    // Get the stacked photo from our API route. Show an error if it fails.
     useEffect(() => {
         async function fetchResult(): Promise<void> {
             const rawData = await fetch("/api/results");
-            const data: { imageUrl: string } = await rawData.json();
-            setImageUrl(data.imageUrl);
+            if (rawData.status > 299) {
+                setError("Something went wrong (error " + rawData.status + "). Please try again.");
+            } else {
+                const data: { imageUrl: string } = await rawData.json();
+                setImageUrl(data.imageUrl);
+            }
         }
         fetchResult()
-            .catch((e: Error) => console.log("This was the error: " + e));
+            .catch((e: Error) => setError("Something went wrong: " + e));
     }, []);
 
+    // Reset the page when the user leaves it. Our next.config.ts turns on cacheComponents,
+    // so Next.js keeps this page's state after you leave. Without this reset, the progress
+    // bar would not run again the next time you open the page.
     useEffect(() => {
         return () => {
             setSeconds(0);
             setShowOriginal(false);
+            setError("");
         };
     }, []);
 
-    if (!folder || selected.length === 0) {
+    // No folder chosen yet, for example after the page was refreshed.
+    if (!folder) {
         return (
             <main>
                 <h1>No photos chosen yet</h1>
@@ -52,6 +66,27 @@ export default function Result() {
         );
     }
 
+    // The nav bar can open this page even when fewer than MIN_PHOTOS photos are ticked.
+    if (selected.length < MIN_PHOTOS) {
+        return (
+            <main>
+                <h1>Tick at least {MIN_PHOTOS} photos first</h1>
+                <NextStepButton href="/preview" text="Go back and pick photos" />
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main>
+                <h1>Something went wrong</h1>
+                <p>{error}</p>
+                <ReturnHomeButton />
+            </main>
+        );
+    }
+
+    // The single frame to compare with: the first ticked photo.
     const firstPhoto = folder.photos.filter((photo) => selected.includes(photo.name))[0];
 
     return (
