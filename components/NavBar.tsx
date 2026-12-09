@@ -33,6 +33,7 @@ const links = [
     { name: "Home", href: "/" },
     { name: "Pick photos", href: "/preview" },
     { name: "Result", href: "/result" },
+    { name: "Board", href: "/board" },
 ];
 
 export default function NavBar() {

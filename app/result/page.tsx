@@ -8,6 +8,7 @@ import ProgressBar from "@/components/ProgressBar";
 import FinalImage from "@/components/FinalImage";
 import ShowSingleFrame from "@/components/ShowSingleFrame";
 import DownloadButton from "@/components/DownloadButton";
+import PostButton from "@/components/PostButton";
 import { MIN_PHOTOS } from "@/components/ProcessButton";
 
 const TOTAL_SECONDS = 5;
@@ -111,6 +112,7 @@ export default function Result() {
                             onRelease={() => setShowOriginal(false)}
                         />
                         <DownloadButton src={imageUrl} />
+                        <PostButton src={imageUrl} count={selected.length} />
                     </>
             }
         </main>
