@@ -11,7 +11,7 @@ export interface Post {
     imageUrl: string;
     author: string;
     photoCount: number;
-    createdAt: string;
+    createdAt: Date;
 }
 
 // one client reused across requests

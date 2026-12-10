@@ -14,9 +14,10 @@ import { MIN_PHOTOS } from "@/components/ProcessButton";
 const TOTAL_SECONDS = 5;
 
 export default function Result() {
-    const { folder, selected } = useContext(PhotoContext);
-    const [seconds, setSeconds] = useState(0);
-    const [imageUrl, setImageUrl] = useState("");
+    const { folder, selected, stackedUrl, setStackedUrl } = useContext(PhotoContext);
+    // First visit after choosing a folder: start the bar at 0.
+    // Coming back later: the result is already saved in Context, so skip straight to the end.
+    const [seconds, setSeconds] = useState(stackedUrl === "" ? 0 : TOTAL_SECONDS);
     const [showOriginal, setShowOriginal] = useState(false);
     const [error, setError] = useState("");
 
@@ -33,31 +34,24 @@ export default function Result() {
 
     // Send the first ticked photo's name and how many are ticked to our API route,
     // and get the stacked photo back. Show an error if it fails.
+    // Skip it if we already have the stacked photo for this folder.
     useEffect(() => {
+        if (stackedUrl !== "") {
+            return;
+        }
+
         async function fetchResult(): Promise<void> {
-            const rawData = await fetch(
-                "/api/results?first=" + encodeURIComponent(selected[0]) + "&count=" + selected.length
-            );
+            const rawData = await fetch("/api/results?first=" + selected[0] + "&count=" + selected.length);
             if (rawData.status > 299) {
                 setError("Something went wrong (error " + rawData.status + "). Please try again.");
             } else {
                 const data: { imageUrl: string } = await rawData.json();
-                setImageUrl(data.imageUrl);
+                setStackedUrl(data.imageUrl);
             }
         }
         fetchResult()
             .catch((e: Error) => setError("Something went wrong: " + e));
-    }, [selected]);
-
-    // Reset the page when the user leaves it, so the progress bar starts from 0
-    // the next time the page is opened.
-    useEffect(() => {
-        return () => {
-            setSeconds(0);
-            setShowOriginal(false);
-            setError("");
-        };
-    }, []);
+    }, [selected, stackedUrl, setStackedUrl]);
 
     // No folder chosen yet, for example after the page was refreshed.
     if (!folder) {
@@ -95,7 +89,7 @@ export default function Result() {
     return (
         <main>
             {
-                seconds < TOTAL_SECONDS || imageUrl === ""
+                seconds < TOTAL_SECONDS || stackedUrl === ""
                     ?
                     <>
                         <h1>Stacking {selected.length} photos...</h1>
@@ -105,7 +99,7 @@ export default function Result() {
                     <>
                         <h1>Your stacked photo</h1>
                         <FinalImage
-                            src={showOriginal ? firstPhoto.url : imageUrl}
+                            src={showOriginal ? firstPhoto.url : stackedUrl}
                             count={selected.length}
                             showOriginal={showOriginal}
                         />
@@ -113,8 +107,8 @@ export default function Result() {
                             onHold={() => setShowOriginal(true)}
                             onRelease={() => setShowOriginal(false)}
                         />
-                        <DownloadButton src={imageUrl} />
-                        <PostButton src={imageUrl} count={selected.length} />
+                        <DownloadButton src={stackedUrl} />
+                        <PostButton src={stackedUrl} count={selected.length} />
                     </>
             }
         </main>

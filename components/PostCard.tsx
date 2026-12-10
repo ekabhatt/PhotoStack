@@ -30,7 +30,7 @@ export default function PostCard({ post }: { post: Post }) {
         <Card>
             <img src={post.imageUrl} alt={"Stacked photo by " + post.author} />
             <p>{post.author} stacked {post.photoCount} photos</p>
-            <p>{new Date(post.createdAt).toLocaleDateString()}</p>
+            <p>{new Date(post.createdAt).toLocaleTimeString()}</p>
         </Card>
     );
 }

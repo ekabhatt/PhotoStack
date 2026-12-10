@@ -13,11 +13,10 @@ const PostBtn = styled.button`
     margin: 0 2% 1vh 0;
     font-family: Arial, sans-serif;
     font-size: calc(14px + 0.2vw);
+`;
 
-    &:disabled {
-        opacity: 0.5;
-        cursor: default;
-    }
+const SignInLink = styled.a`
+    color: #f3b34b;
 `;
 
 interface PostButtonProps {
@@ -31,13 +30,27 @@ export default function PostButton({ src, count }: PostButtonProps) {
     function handleClick() {
         setStatus("Posting...");
         addPost(src, count)
-            .then(() => setStatus("Posted!"))
+            .then((post) => {
+                if (post === null) {
+                    setStatus("Sign in first");
+                } else {
+                    setStatus("Posted!");
+                }
+            })
             .catch(() => setStatus("Could not post"));
     }
 
     return (
-        <PostBtn onClick={handleClick} disabled={status !== "" && status !== "Could not post"}>
-            {status === "" ? "Post to board" : status}
-        </PostBtn>
+        <>
+            <PostBtn onClick={handleClick} disabled={status === "Posting..." || status === "Posted!"}>
+                {status === "" || status === "Sign in first" ? "Post to board" : status}
+            </PostBtn>
+            {status === "Sign in first" ? (
+                <>
+                    <p>You need to sign in to post: <SignInLink href="/api/auth/signin" target="_blank">Sign in with Google</SignInLink></p>
+                    <p>It opens a new tab, so your photo stays here. Then click Post to board again.</p>
+                </>
+            ) : null}
+        </>
     );
 }

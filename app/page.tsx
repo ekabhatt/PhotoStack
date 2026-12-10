@@ -24,7 +24,7 @@ export default function Home() {
                 <ol>
                     <li>Choose a folder of photos.</li>
                     <li>Pick the photos you want to stack.</li>
-                    <li>Wait a few seconds, then compare the result with a single frame and download it.</li>
+                    <li>Download the stacked photos.</li>
                 </ol>
             </Card>
             <Card>
