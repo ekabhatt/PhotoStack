@@ -13,7 +13,6 @@ const PostBtn = styled.button`
     margin: 0 2% 1vh 0;
     font-family: Arial, sans-serif;
     font-size: calc(14px + 0.2vw);
-    cursor: pointer;
 
     &:disabled {
         opacity: 0.5;

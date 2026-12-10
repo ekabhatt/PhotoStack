@@ -29,7 +29,7 @@ export default function Preview() {
     return (
         <main>
             <h1>Choose photos to stack</h1>
-            <p>{folder.name} : {selected.length} of {folder.photos.length} photos selected</p>
+            <p>{selected.length} of {folder.photos.length} photos selected</p>
             <PhotoList photos={folder.photos} selected={selected} onToggle={togglePhoto} />
             <ProcessButton count={selected.length} />
         </main>

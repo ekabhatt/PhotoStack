@@ -4,7 +4,6 @@ export interface FolderPhoto {
 }
 
 export interface PhotoFolder {
-    name: string;
     photos: FolderPhoto[];
 }
 
@@ -19,17 +18,17 @@ function isPhoto(file: File) {
     return false;
 }
 
+//Filelist is a browser type for a list of files the user picked with a file input.
+
 export function readChosenFolder(files: FileList): PhotoFolder {
-    let folderName = "";
     const photos = [];
 
     for (const file of files) {
-        folderName = file.webkitRelativePath.split("/")[0];
-        if (file.webkitRelativePath === `${folderName}/${file.name}` && isPhoto(file)) {
+        if (isPhoto(file)) {
             photos.push({ name: file.name, url: URL.createObjectURL(file) });
         }
     }
 
-    return { name: folderName, photos: photos };
+    return { photos: photos };
 }
 

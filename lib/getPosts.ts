@@ -3,7 +3,7 @@ import type { Post } from "@/lib/db";
 
 export default async function getPosts(): Promise<Post[]> {
     const posts = await getCollection("posts");
-    const docs = await posts.find().toArray();
+    const docs = await posts.find({}).toArray();
 
     // mongo returns oldest first so flip it
     const list: Post[] = docs.map((doc) => ({

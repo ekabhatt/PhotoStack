@@ -31,10 +31,13 @@ export default function Result() {
         return () => clearTimeout(timer);
     }, [seconds]);
 
-    // Get the stacked photo from our API route. Show an error if it fails.
+    // Send the first ticked photo's name and how many are ticked to our API route,
+    // and get the stacked photo back. Show an error if it fails.
     useEffect(() => {
         async function fetchResult(): Promise<void> {
-            const rawData = await fetch("/api/results");
+            const rawData = await fetch(
+                "/api/results?first=" + encodeURIComponent(selected[0]) + "&count=" + selected.length
+            );
             if (rawData.status > 299) {
                 setError("Something went wrong (error " + rawData.status + "). Please try again.");
             } else {
@@ -44,11 +47,10 @@ export default function Result() {
         }
         fetchResult()
             .catch((e: Error) => setError("Something went wrong: " + e));
-    }, []);
+    }, [selected]);
 
-    // Reset the page when the user leaves it. Our next.config.ts turns on cacheComponents,
-    // so Next.js keeps this page's state after you leave. Without this reset, the progress
-    // bar would not run again the next time you open the page.
+    // Reset the page when the user leaves it, so the progress bar starts from 0
+    // the next time the page is opened.
     useEffect(() => {
         return () => {
             setSeconds(0);
