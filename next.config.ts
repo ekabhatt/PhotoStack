@@ -7,14 +7,6 @@ const nextConfig: NextConfig = {
   compiler: {
     styledComponents: true,
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

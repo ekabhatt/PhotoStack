@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { useContext } from "react";
 import { readChosenFolder } from "@/app/folder-photos";
 import { PhotoContext } from "@/components/PhotoProvider";
-import NextStepButton from "@/components/NextStepButton";
+import LinkButton from "@/components/LinkButton";
 
 const Uploader = styled.div`
     p {
@@ -34,9 +34,9 @@ export default function PhotoUploader() {
             ) : null}
             {folder && folder.photos.length > 0 ? (
                 <p>
-                    <NextStepButton
+                    <LinkButton
                         href="/preview"
-                        text={"Continue with " + folder.photos.length + " photos"}
+                        text={"Continue with " + folder.photos.length + (folder.photos.length === 1 ? " photo" : " photos")}
                     />
                 </p>
             ) : null}

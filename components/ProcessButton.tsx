@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import NextStepButton from "@/components/NextStepButton";
+import LinkButton from "@/components/LinkButton";
 
 export const MIN_PHOTOS = 2;
 
@@ -27,5 +27,5 @@ export default function ProcessButton({ count }: ProcessButtonProps) {
         );
     }
 
-    return <NextStepButton href="/result" text={"Continue with " + count + " photos"} />;
+    return <LinkButton href="/result" text={"Continue with " + count + " photos"} />;
 }

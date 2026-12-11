@@ -3,7 +3,7 @@
 import { useContext, useEffect, useState } from "react";
 import { PhotoContext } from "@/components/PhotoProvider";
 import ReturnHomeButton from "@/components/ReturnHomeButton";
-import NextStepButton from "@/components/NextStepButton";
+import LinkButton from "@/components/LinkButton";
 import ProgressBar from "@/components/ProgressBar";
 import FinalImage from "@/components/FinalImage";
 import ShowSingleFrame from "@/components/ShowSingleFrame";
@@ -34,9 +34,10 @@ export default function Result() {
 
     // Send the first ticked photo's name and how many are ticked to our API route,
     // and get the stacked photo back. Show an error if it fails.
-    // Skip it if we already have the stacked photo for this folder.
+    // Skip it if we already have the stacked photo for this folder,
+    // or if fewer than MIN_PHOTOS photos are ticked (no folder means none are ticked).
     useEffect(() => {
-        if (stackedUrl !== "") {
+        if (stackedUrl !== "" || selected.length < MIN_PHOTOS) {
             return;
         }
 
@@ -68,7 +69,7 @@ export default function Result() {
         return (
             <main>
                 <h1>Tick at least {MIN_PHOTOS} photos first</h1>
-                <NextStepButton href="/preview" text="Go back and pick photos" />
+                <LinkButton href="/preview" text="Go back and pick photos" />
             </main>
         );
     }

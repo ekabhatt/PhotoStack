@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import Link from "next/link";
 
-const NextLink = styled(Link)`
+const StyledLink = styled(Link)`
     display: inline-block;
     background-color: #f3b34b;
     color: #1b1200;
@@ -18,15 +18,15 @@ const NextLink = styled(Link)`
     }
 `;
 
-interface NextStepButtonProps {
+interface LinkButtonProps {
     href: string;
     text: string;
 }
 
-export default function NextStepButton({ href, text }: NextStepButtonProps) {
+export default function LinkButton({ href, text }: LinkButtonProps) {
     return (
-        <NextLink href={href}>
+        <StyledLink href={href}>
             {text}
-        </NextLink>
+        </StyledLink>
     );
 }
