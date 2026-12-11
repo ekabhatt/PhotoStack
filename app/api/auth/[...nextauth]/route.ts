@@ -1,5 +1,6 @@
-// Lec-18 slide 14: the routing destination for the provider's API.
-// It answers every /api/auth/... address (sign in, sign out, Google's callback).
+// auth.js route answers every /api/auth address like sign in sign out and the google callback
+// made by yi
+
 import { handlers } from "@/auth";
 
 export const { GET, POST } = handlers;

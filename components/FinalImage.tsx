@@ -1,3 +1,6 @@
+// shows the stacked photo or one original frame with a caption
+// made by yi
+
 import styled from "styled-components";
 
 const FinalPhoto = styled.div`

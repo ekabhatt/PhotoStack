@@ -1,3 +1,6 @@
+// results api route checks the photo set and sends back the stacked photo address or a 400 or 404
+// made by yi
+
 import { NextRequest, NextResponse } from "next/server";
 
 // Our one demo photo set (the owl burst in demo-photos/) and its stacked result.
