@@ -1,6 +1,10 @@
+// photo list grid of photos each with a tick box
+// made by ekabhat
+
 import styled from "styled-components";
 import type { FolderPhoto } from "@/app/folder-photos";
 
+// three per row on desktop two on phone
 const Photos = styled.ul`
     padding: 0;
 
@@ -34,6 +38,7 @@ export default function PhotoList({ photos, selected, onToggle }: PhotoListProps
             {photos.map((photo) => (
                 <li key={photo.name}>
                     <img src={photo.url} alt={photo.name} />
+                    {/* ticked if name is in selected and clicking tells the page to toggle it */}
                     <label>
                         <input
                             type="checkbox"

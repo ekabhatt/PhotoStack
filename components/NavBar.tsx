@@ -1,9 +1,13 @@
+// nav bar at top of every page
+// made by ekabhat
+
 "use client";
 
 import styled from "styled-components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// links in one row current page in gold
 const Nav = styled.nav`
     background-color: #111316;
     border-bottom: 1px solid #30343a;
@@ -29,6 +33,7 @@ const Nav = styled.nav`
     }
 `;
 
+// add a page here to add it to the nav
 const links = [
     { name: "Home", href: "/" },
     { name: "Pick photos", href: "/preview" },
@@ -37,6 +42,7 @@ const links = [
 ];
 
 export default function NavBar() {
+    // current url to know which link is active
     const pathname = usePathname();
 
     return (

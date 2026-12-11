@@ -1,8 +1,13 @@
+// process button goes to result once enough photos are ticked
+// made by ekabhat
+
 import styled from "styled-components";
 import LinkButton from "@/components/LinkButton";
 
+// need at least 2 photos to stack also used on result page
 export const MIN_PHOTOS = 2;
 
+// grey button shown when not enough photos
 const DisabledButton = styled.button`
     display: inline-block;
     background-color: #111316;
@@ -19,6 +24,7 @@ interface ProcessButtonProps {
 }
 
 export default function ProcessButton({ count }: ProcessButtonProps) {
+    // too few photos so cant continue
     if (count < MIN_PHOTOS) {
         return (
             <DisabledButton disabled>

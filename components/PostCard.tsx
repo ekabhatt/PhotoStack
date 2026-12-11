@@ -1,11 +1,15 @@
+// post card shows one post on the board
+// made by ekabhat
+
 "use client";
 
 import styled from "styled-components";
 import type { Post } from "@/lib/db";
 
+// three cards per row on desktop one per row on phone
 const Card = styled.div`
     display: inline-block;
-    /* Lines up the tops of the side-by-side cards. */
+    /* lines up tops of side by side cards */
     vertical-align: top;
     width: 30%;
     margin: 0 3% 3vh 0;
@@ -30,7 +34,9 @@ export default function PostCard({ post }: { post: Post }) {
     return (
         <Card>
             <img src={post.imageUrl} alt={"Stacked photo by " + post.author} />
+            {/* who posted and how many photos were stacked */}
             <p>{post.author} stacked {post.photoCount} photos</p>
+            {/* when it was posted */}
             <p>{new Date(post.createdAt).toLocaleTimeString()}</p>
         </Card>
     );
