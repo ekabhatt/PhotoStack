@@ -1,3 +1,6 @@
+// result page runs the progress bar gets the stacked photo from our api and shows it
+// made by yi
+
 "use client";
 
 import { useContext, useEffect, useState } from "react";

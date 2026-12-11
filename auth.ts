@@ -1,3 +1,6 @@
+// auth.js setup for signing in with google
+// made by yi
+
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 

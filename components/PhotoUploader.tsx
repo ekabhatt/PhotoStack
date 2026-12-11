@@ -1,3 +1,6 @@
+// folder picker on the home page with the no photos message or the continue button
+// made by yi
+
 "use client";
 
 import styled from "styled-components";

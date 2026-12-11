@@ -1,3 +1,6 @@
+// hold to compare button shows one original frame while pressed
+// made by yi
+
 import styled from "styled-components";
 
 const HoldButton = styled.button`

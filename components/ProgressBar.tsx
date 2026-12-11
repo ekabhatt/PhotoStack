@@ -1,3 +1,6 @@
+// progress bar that fills up as the seconds count up
+// made by yi
+
 import styled from "styled-components";
 
 const Track = styled.div`
@@ -5,8 +8,10 @@ const Track = styled.div`
     background-color: #30343a;
 `;
 
-const Fill = styled.div`
+// $percent is passed in as a prop (like $status on Lec-9 slide 2), so the width can change every second.
+const Fill = styled.div<{ $percent: number }>`
     height: 100%;
+    width: ${(props) => props.$percent}%;
     background-color: #f3b34b;
 `;
 
@@ -21,7 +26,7 @@ export default function ProgressBar({ done, total }: ProgressBarProps) {
     return (
         <div>
             <Track>
-                <Fill style={{ width: percent + "%" }}></Fill>
+                <Fill $percent={percent}></Fill>
             </Track>
             <p>{done} of {total} seconds</p>
         </div>

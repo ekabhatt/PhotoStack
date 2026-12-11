@@ -1,3 +1,6 @@
+// gold button style link to another page used for continue go back and return home
+// made by yi
+
 import styled from "styled-components";
 import Link from "next/link";
 

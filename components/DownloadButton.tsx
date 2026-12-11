@@ -1,3 +1,6 @@
+// gold link that downloads the stacked photo
+// made by yi
+
 import styled from "styled-components";
 
 const DownloadLink = styled.a`

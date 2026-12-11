@@ -1,3 +1,6 @@
+// home page explains the app and holds the folder picker
+// made by yi
+
 "use client";
 
 import styled from "styled-components";

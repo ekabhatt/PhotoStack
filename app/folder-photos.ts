@@ -1,3 +1,6 @@
+// keeps only photo files from the picked folder and gives each one its address on our website
+// made by yi
+
 export interface FolderPhoto {
     name: string;
     url: string;
