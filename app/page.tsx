@@ -18,8 +18,7 @@ export default function Home() {
                 <h2>What is PhotoStacker?</h2>
                 <p>
                     PhotoStacker combines a burst of photos of the same scene into one cleaner photo.
-                    Every single shot has some grainy noise. Stacking averages the shots, so the noise
-                    fades and the details stay.
+                    Every single shot has some grainy noise. Stacking averages the shots.
                 </p>
                 <ol>
                     <li>Choose a folder of photos.</li>

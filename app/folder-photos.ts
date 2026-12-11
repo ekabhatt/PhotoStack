@@ -18,7 +18,7 @@ function isPhoto(file: File) {
     return false;
 }
 
-//Filelist is a browser type for a list of files the user picked with a file input.
+// FileList and File are the browser's types for the files picked in a file input.
 
 // The picked files only tell us WHICH photos were chosen (their names).
 // The photos themselves are shown from our website: public/demo-photos/ is served at /demo-photos/.

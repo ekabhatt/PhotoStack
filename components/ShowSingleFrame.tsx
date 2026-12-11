@@ -22,6 +22,7 @@ interface ShowSingleFrameProps {
 }
 
 export default function ShowSingleFrame({ onHold, onRelease }: ShowSingleFrameProps) {
+    // onPointerDown fires when the button is pressed, onPointerUp when it is let go.
     return (
         <HoldButton
             onPointerDown={onHold}

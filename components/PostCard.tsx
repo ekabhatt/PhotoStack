@@ -5,6 +5,7 @@ import type { Post } from "@/lib/db";
 
 const Card = styled.div`
     display: inline-block;
+    /* Lines up the tops of the side-by-side cards. */
     vertical-align: top;
     width: 30%;
     margin: 0 3% 3vh 0;

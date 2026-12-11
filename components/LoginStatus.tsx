@@ -14,6 +14,7 @@ const buttonStyle = {
 export default async function LoginStatus() {
     const session = await auth();
 
+    // when the button is clicked, it calls Auth.js's signIn or signOut.
     if (!session || !session.user) {
         return (
             <form

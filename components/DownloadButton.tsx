@@ -22,6 +22,7 @@ interface DownloadButtonProps {
 }
 
 export default function DownloadButton({ src }: DownloadButtonProps) {
+    // The download attribute makes the link save the file as "stacked-photo.jpg"
     return (
         <DownloadLink href={src} download="stacked-photo.jpg">
             Download stacked photo

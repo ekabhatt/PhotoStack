@@ -5,7 +5,7 @@ export default async function getPosts(): Promise<Post[]> {
     const posts = await getCollection("posts");
     const docs = await posts.find({}).toArray();
 
-    // mongo returns oldest first so flip it
+    // MongoDB returns the oldest post first, so reverse() flips the array to show the newest first.
     const list: Post[] = docs.map((doc) => ({
         id: doc._id.toString(),
         imageUrl: doc.imageUrl,

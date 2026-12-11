@@ -18,6 +18,7 @@ export default function PhotoUploader() {
     return (
         <Uploader>
             <label htmlFor="folder-choice">Pick a folder of photos </label>
+            {/* type="file" is the browser's built-in file picker: it draws the "Choose File" button */}
             <input
                 id="folder-choice"
                 type="file"

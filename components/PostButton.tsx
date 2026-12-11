@@ -42,14 +42,12 @@ export default function PostButton({ src, count }: PostButtonProps) {
 
     return (
         <>
+            {/* disabled stops the button from being clicked while posting, and after it has posted. */}
             <PostBtn onClick={handleClick} disabled={status === "Posting..." || status === "Posted!"}>
                 {status === "" || status === "Sign in first" ? "Post to board" : status}
             </PostBtn>
             {status === "Sign in first" ? (
-                <>
-                    <p>You need to sign in to post: <SignInLink href="/api/auth/signin" target="_blank">Sign in with Google</SignInLink></p>
-                    <p>It opens a new tab, so your photo stays here. Then click Post to board again.</p>
-                </>
+                <p>You need to sign in to post: <SignInLink href="/api/auth/signin" target="_blank">Sign in with Google</SignInLink></p>
             ) : null}
         </>
     );
